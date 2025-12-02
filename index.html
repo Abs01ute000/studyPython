@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План Обучения Python: Детективный Движок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>План Обучения Python: Создание Детективного Движка</h1>
+        <p class="subtitle">Пошаговое руководство для изучения основ Python на примере одного проекта.</p>
+    </header>
+
+    <main>
+        <section id="general-idea" class="card">
+            <h2>Общая Идея Проекта</h2>
+            <p><strong>Цель:</strong> Создать движок детективной истории, а не просто один сценарий. Проект будет развиваться вместе с твоими знаниями Python, без необходимости начинать заново.</p>
+            <div class="concept-flow">
+                <p><strong>Твой путь:</strong> <code>if/else</code> → <code>циклы</code> → <code>списки/словари</code> → <code>файлы</code> → <code>ООП</code></p>
+            </div>
+            <p><strong>Суть игры:</strong> Есть дело (case), подозреваемые и улики. Игрок допрашивает людей, проверяет алиби, собирает улики и в конце выбирает виновного.</p>
+        </section>
+
+        <section class="stage card" id="stage-1">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 1</span>. Самый простой вариант: Чистый <code>if/else</code></h3>
+                <p class="concept">Концепция: <code>if/else</code> (Условные операторы)</p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Игра запускается, доходит до конца, хоть и примитивная. Ты создаешь первую, одноразовую ветку сюжета.</p>
+
+            <h4>Что нужно реализовать</h4>
+            <ul>
+                <li><strong>Вступление:</strong> Описание преступления.</li>
+                <li><strong>Подозреваемые:</strong> 2–3 персонажа.</li>
+                <li><strong>Решения игрока:</strong> 2–3 выбора (кого допросить, кому верить).</li>
+                <li><strong>Взаимодействие:</strong> Всё через <code>print()</code> и <code>input()</code>.</li>
+                <li><strong>Логика:</strong> Только ветки <code>if/else</code>, без циклов и списков.</li>
+            </ul>
+            <p class="example-code"><strong>Пример:</strong></p>
+            <pre><code>choice = input("Кого допрашиваем? (1 - Антон, 2 - Маша): ")
+if choice == "1":
+    print("Антон нервничает и путается в показаниях.")
+else:
+    print("Маша отвечает спокойно, но что-то скрывает...")</code></pre>
+            <p><strong>Результат:</strong> У тебя есть готовая, работающая игра, пусть и примитивная.</p>
+        </section>
+
+        <section class="stage card" id="stage-2">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 2</span>. Добавляем циклы и систему ходов</h3>
+                <p class="concept">Концепция: <code>while</code> (Циклы) и Управление состоянием</p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Превратить одноразовую ветку в игру с шагами. Игрок может совершать действия, пока не закончатся ходы или он не решит выдвинуть обвинение.</p>
+
+            <h4>Что нужно реализовать</h4>
+            <ul>
+                <li><strong>Система ходов:</strong> Добавить переменную-счетчик (например, <code>time_left</code> или <code>turns</code>).</li>
+                <li><strong>Цикл:</strong> Использовать цикл <code>while</code>, который повторяет ввод/выбор, пока счетчик больше нуля.</li>
+                <li><strong>Управление состоянием:</strong> Уменьшать счетчик ходов после каждого действия игрока.</li>
+            </ul>
+            <p class="example-code"><strong>Пример:</strong></p>
+            <pre><code>time_left = 3
+while time_left > 0:
+    print("\nОсталось ходов:", time_left)
+    # ... меню выбора ...
+    choice = input("Твой выбор: ")
+    # ... обработка выбора ...
+    time_left -= 1</code></pre>
+            <p><strong>Ты тренируешь:</strong> Циклы и базовое управление состоянием (переменные, счетчики).</p>
+        </section>
+
+        <section class="stage card" id="stage-3">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 3</span>. Структуры данных: Подозреваемые, Улики, Алиби</h3>
+                <p class="concept">Концепция: <code>списки</code> и <code>словари</code> (Структуры данных)</p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Перестать хардкодить текст в условиях и начать хранить данные красиво и структурированно.</p>
+
+            <h4>3.1. Подозреваемые как словари / список</h4>
+            <p>Хранить информацию о подозреваемых в словарях, чтобы можно было легко менять их состояние (например, уровень доверия <code>trust</code> или список найденных против них улик <code>clues</code>).</p>
+            <pre><code>suspects = {
+    "anton": {
+        "alibi": "Говорит, что был в спортзале.",
+        "trust": 0,
+        "clues": []
+    },
+    # ... другие подозреваемые ...
+}</code></pre>
+
+            <h4>3.2. Улики как список словарей</h4>
+            <p>Хранить улики в списке словарей, чтобы их можно было находить и связывать с подозреваемыми.</p>
+            <pre><code>clues = [
+    {"name": "Кровавый нож", "location": "кухня", "against": "anton"},
+    {"name": "Чек из такси", "location": "карман Маши", "against": "masha"},
+]</code></pre>
+            <p><strong>Ты тренируешь:</strong> Списки, словари, проход по коллекциям (цикл <code>for</code>).</p>
+        </section>
+
+        <section class="stage card" id="stage-4">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 4</span>. Сохранение дела и прогресса в файлы</h3>
+                <p class="concept">Концепция: Работа с <code>файлами</code> и <code>JSON</code></p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Сделать игру, которая может хранить сценарий дела отдельно от кода и сохранять прогресс игрока.</p>
+
+            <h4>4.1. Дело в JSON</h4>
+            <p>Вынести сценарий дела (названия, описания, данные подозреваемых) в отдельный файл <code>case1.json</code>. Игра будет загружаться, а не быть "зашитой в код".</p>
+            <p><strong>Инструмент:</strong> Использовать модуль <code>json</code> в Python (<code>json.load</code>).</p>
+
+            <h4>4.2. Сохранение прогресса</h4>
+            <p>Сохранять текущее состояние игры (сколько ходов осталось, какие улики найдены, кого допрашивали) в файл <code>save.json</code>.</p>
+            <p><strong>Ты тренируешь:</strong> Работу с файлами, формат JSON, аккуратную организацию состояния.</p>
+        </section>
+
+        <section class="stage card" id="stage-5">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 5</span>. ООП: Превращаем всё в объекты</h3>
+                <p class="concept">Концепция: <code>Классы</code> (Объектно-Ориентированное Программирование)</p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Переписать код, используя классы, чтобы он стал чище, легче расширялся и был похож на нормальный проект.</p>
+
+            <h4>Классы для создания</h4>
+            <ul>
+                <li><code>Case</code> – для хранения данных дела.</li>
+                <li><code>Suspect</code> – для подозреваемого (с методами <code>change_trust()</code>, <code>interrogate()</code>).</li>
+                <li><code>Clue</code> – для улики.</li>
+                <li><code>Game</code> / <code>Investigation</code> – для основной логики игры.</li>
+            </ul>
+            <p><strong>Зачем это:</strong> Код становится чище, легче добавлять новые методы и функционал. Это переход от "процедурного супа" к структурированному проекту.</p>
+        </section>
+
+        <section class="stage card" id="stage-6">
+            <div class="stage-header">
+                <h3><span class="stage-number">Этап 6</span>. Масштабирование: Движок + Разные Дела</h3>
+                <p class="concept">Концепция: Архитектура и Модульность</p>
+            </div>
+            
+            <h4>Цель Этапа</h4>
+            <p>Превратить проект в "платформу", где логика игры отделена от контента.</p>
+
+            <h4>Что нужно реализовать</h4>
+            <ul>
+                <li>Создать папку <code>cases/</code> для хранения файлов <code>case1.json</code>, <code>case2.json</code> и т.д.</li>
+                <li>В начале игры предлагать игроку выбрать дело.</li>
+                <li>Загружать сценарий выбранного дела.</li>
+            </ul>
+            <p><strong>Результат:</strong> Ты можешь добавлять новые истории, не трогая основной код. Это уже почти мини-фреймворк для интерактивных расследований.</p>
+        </section>
+
+        <section id="learning-integration" class="card">
+            <h2>Как это увязать с обучением Python по шагам</h2>
+            <p>Внедряй этапы проекта по мере изучения соответствующих тем:</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Сейчас / Ближайшие дни</h4>
+                        <p>Пишешь первую версию: один кейс, только <code>if/else</code>, без циклов.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Когда освоишь циклы</h4>
+                        <p>Добавляешь ход за ходом, лимит действий (<strong>Этап 2</strong>).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Когда пройдешь списки/словари</h4>
+                        <p>Переносишь подозреваемых и улики в структуры (<strong>Этап 3</strong>).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Когда освоишь файлы/JSON</h4>
+                        <p>Вынесешь сценарий в <code>.json</code>, сделаешь сохранение прогресса (<strong>Этап 4</strong>).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Когда дойдешь до ООП</h4>
+                        <p>Перепишешь всё на классы. Не сразу идеально, но постепенно (<strong>Этап 5</strong>).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; План обучения на основе материалов Metanit.</p>
+    </footer>
+</body>
+</html>
